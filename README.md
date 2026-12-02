@@ -6,7 +6,13 @@
 
 I designed a GPDK045 CMOS inverter in Virtuoso, verified its layout with Pegasus, extracted its parasitics with Quantus, and compared schematic and post-layout behavior in Spectre.
 
-[Post-layout results](docs/post_layout_results.md) · [Run the final simulations](simulation/post_layout/README.md)
+[Post-layout results](docs/post_layout_results.md) · [Verification record](docs/verification_scope.md) · [Run the final simulations](simulation/post_layout/README.md)
+
+![My inverter layout in Cadence Virtuoso](assets/layout.png)
+
+**At a glance:** At 1 V, 25 °C and a 1 fF load, average propagation delay rose from **31.62 ps to 34.44 ps** after RC extraction. Pegasus reported **0 DRC violations across 562 selected checks** and an **LVS match**.
+
+**Layout decision:** I placed the PMOS above the NMOS and used Metal1 for the main connections, with separate well and substrate contacts tied to their supply rails.
 
 ## Post-layout simulation in ADE Explorer — 18 November 2026
 
@@ -47,7 +53,6 @@ Quantus generated 11 resistors and 12 capacitors and successfully created the ex
 
 [Request report access](docs/report_access.md) · [Simulation settings](simulation/ade_settings.md) · [Verification record](docs/verification_scope.md)
 
-![Inverter layout in Cadence Virtuoso](assets/layout.png)
 
 ## Full report
 
